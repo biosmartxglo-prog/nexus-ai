@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS-AI | Device Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#edf4ff}
+header{background:#111c30;padding:22px 16px;border-bottom:1px solid #263651}
+header h1{margin:0;color:#55d6ff;font-size:27px}
+header p{color:#a9bad2;margin-bottom:0}
+main{max-width:900px;margin:auto;padding:18px}
+.banner{background:linear-gradient(130deg,#153b63,#182449);padding:22px;border-radius:16px}
+.banner h2{margin-top:0}
+.badge{display:inline-block;background:#164e63;padding:7px 10px;border-radius:20px;color:#a5f3fc;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}
+.card{background:#131f33;border:1px solid #2b3b56;border-radius:13px;padding:17px}
+.card .icon{font-size:25px}
+.card h3{font-size:16px}
+.card p{font-size:13px;color:#a9bad2;line-height:1.5}
+button{background:#087ea4;color:white;border:0;border-radius:8px;padding:11px;cursor:pointer}
+input{width:100%;padding:12px;margin:8px 0;background:#0b1220;color:white;border:1px solid #3b4d69;border-radius:8px}
+.panel{background:#131f33;border-radius:13px;padding:18px;margin-top:18px}
+.notice{color:#b6c6dc;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#8395ae;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>◈ NEXUS-AI</h1>
+<p>Intelligent Device Security & Management</p>
+</header>
+<main>
+<section class="banner">
+<span class="badge">DEVICE INTELLIGENCE PLATFORM</span>
+<h2>Welcome to NEXUS-AI</h2>
+<p>One platform for device registration, security analysis and authorized device management.</p>
+</section>
+
+<section class="grid">
+<div class="card"><div class="icon">📱</div><h3>Device Registry</h3><p>Register and organize authorized devices.</p></div>
+<div class="card"><div class="icon">🔎</div><h3>IMEI Verification</h3><p>Prepare device identifier checks through authorized services.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>AI Security</h3><p>Review security alerts and potential risks.</p></div>
+<div class="card"><div class="icon">📍</div><h3>Authorized Location</h3><p>Designed for permission-based location services.</p></div>
+<div class="card"><div class="icon">🔗</div><h3>ScaFusion</h3><p>Integration planned; compatible service to be confirmed.</p></div>
+<div class="card"><div class="icon">⚙️</div><h3>MDM Management</h3><p>Plan device enrollment and security policies.</p></div>
+<div class="card"><div class="icon">📊</div><h3>Admin Dashboard</h3><p>Central place for authorized administration.</p></div>
+<div class="card"><div class="icon">📋</div><h3>Audit Logs</h3><p>Plan records of administrative actions.</p></div>
+<div class="card"><div class="icon">🤖</div><h3>Android App</h3><p>Companion application planned for a later phase.</p></div>
+</section>
+
+<section class="panel">
+<h2>Device Registry — Demo</h2>
+<p class="notice">This is a local demonstration. It does not verify IMEIs or connect to real devices.</p>
+<input id="device" placeholder="Device name (e.g. Test Phone)">
+<input id="imei" placeholder="Demo device identifier (optional)">
+<button onclick="addDevice()">Add demo device</button>
+<div id="results" class="notice"></div>
+</section>
+
+<section class="panel">
+<h3>Integration Status</h3>
+<p class="notice">Website interface: Active<br>
+IMEI verification API: Not connected<br>
+MDM: Not connected<br>
+ScaFusion: Pending identification<br>
+Live location: Not connected<br>
+Database and administrator authentication: Not configured</p>
+</section>
+</main>
+<footer>NEXUS-AI · Project NEXUS-AI-001 · Prototype v1.0</footer>
+<script>
+function addDevice(){
+const name=document.getElementById('device').value.trim();
+const id=document.getElementById('imei').value.trim();
+if(!name){alert('Enter a demo device name first.');return;}
+const row=document.createElement('p');
+row.textContent='Demo device: '+name+(id?' | Identifier: '+id:'')+' | Status: Local demo';
+document.getElementById('results').appendChild(row);
+document.getElementById('device').value='';
+document.getElementById('imei').value='';
+}
+</script>
+</body>
+  </html>
