@@ -1,0 +1,253 @@
+/* =================================
+   NEXUS AI - MAIN STYLESHEET
+   Version 1.0
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --background: #0b1220;
+    --surface: #131f33;
+    --header: #111c30;
+    --primary: #55d6ff;
+    --secondary: #087ea4;
+    --text: #edf4ff;
+    --muted: #a9bad2;
+    --border: #2b3b56;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    background: var(--header);
+    padding: 22px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    color: var(--primary);
+    font-size: 24px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* MAIN CONTENT */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* HERO BANNER */
+
+.banner {
+    background: linear-gradient(
+        130deg,
+        #153b63,
+        #182449
+    );
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.banner h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.badge {
+    display: inline-block;
+    background: #164e63;
+    color: #a5f3fc;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+/* DASHBOARD GRID */
+
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 13px;
+    margin-top: 18px;
+}
+
+/* DASHBOARD CARDS */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 17px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.card .icon {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.panel h2 {
+    margin-bottom: 12px;
+}
+
+/* INPUT FIELDS */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    background: var(--background);
+    color: white;
+    border: 1px solid #3b4d69;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+}
+
+/* BUTTONS */
+
+button {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #069ac4;
+}
+
+/* STATUS */
+
+.status {
+    color: #55d6ff;
+    font-size: 13px;
+}
+
+.notice {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: var(--primary);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #8395ae;
+    padding: 25px;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 14px;
+    }
+
+    .banner {
+        padding: 18px;
+    }
+
+    .grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 13px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+      }
