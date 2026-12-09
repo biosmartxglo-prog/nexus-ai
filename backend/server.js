@@ -30,7 +30,43 @@ app.get("/api/health", (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+// NEXUS-AI Demo Device Registry
 
+let devices = [];
+
+app.get("/api/devices", (req, res) => {
+  res.json({
+    success: true,
+    total: devices.length,
+    devices
+  });
+});
+
+app.post("/api/devices", (req, res) => {
+  const { name } = req.body;
+
+  if (!name || typeof name !== "string") {
+    return res.status(400).json({
+      success: false,
+      message: "Device name is required"
+    });
+  }
+
+  const device = {
+    id: Date.now(),
+    name: name.trim(),
+    status: "Registered",
+    type: "Demo Device"
+  };
+
+  devices.push(device);
+
+  res.status(201).json({
+    success: true,
+    message: "Device registered successfully",
+    device
+  });
+});
 app.listen(PORT, () => {
   console.log(`NEXUS-AI server running on port ${PORT}`);
 });
