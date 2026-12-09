@@ -90,6 +90,38 @@ app.post("/api/devices", (req, res) => {
     device
   });
 });
-app.listen(PORT, () => {
+app.listen(PORT, () => {// NEXUS-AI Admin API
+
+app.get("/api/admin/overview", (req, res) => {
+
+  const adminKey = process.env.ADMIN_API_KEY;
+  const providedKey = req.headers["x-admin-key"];
+
+  if (!adminKey) {
+    return res.status(503).json({
+      success: false,
+      message: "Admin authentication is not configured"
+    });
+  }
+
+  if (!providedKey || providedKey !== adminKey) {
+    return res.status(401).json({
+      success: false,
+      message: "Unauthorized access"
+    });
+  }
+
+  res.json({
+    success: true,
+    project: "NEXUS-AI",
+    dashboard: {
+      systemStatus: "Online",
+      totalDemoDevices: devices.length,
+      backend: "Active",
+      apiVersion: "1.0.0"
+    }
+  });
+
+});
   console.log(`NEXUS-AI server running on port ${PORT}`);
 });
