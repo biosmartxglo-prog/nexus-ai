@@ -30,6 +30,29 @@ app.get("/api/health", (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+// NEXUS-AI Security Analysis API
+
+app.post("/api/security/analyze", (req, res) => {
+  const { deviceName, securityReport } = req.body;
+
+  if (!deviceName || !securityReport) {
+    return res.status(400).json({
+      success: false,
+      message: "Device name and security report are required"
+    });
+  }
+
+  res.json({
+    success: true,
+    project: "NEXUS-AI",
+    device: deviceName,
+    analysis: {
+      status: "Received",
+      message: "Security report received for demonstration.",
+      recommendation: "Review the report with an authorized security professional."
+    }
+  });
+});
 // NEXUS-AI Demo Device Registry
 
 let devices = [];
