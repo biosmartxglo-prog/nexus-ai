@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI | Security Analysis</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #071326;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #102744;
+    padding: 20px;
+    border-bottom: 2px solid #00d9ff;
+}
+
+header h2 {
+    color: #20f45b;
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.subtitle {
+    color: #9db2ce;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card, .panel {
+    background: #102744;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #164b70;
+}
+
+.card h2 {
+    color: #20f45b;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.safe {
+    color: #20f45b;
+}
+
+.warning {
+    color: #ffc247;
+}
+
+button {
+    background: #20ed51;
+    color: #071326;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.log {
+    background: #071326;
+    padding: 12px;
+    border-radius: 7px;
+    margin: 10px 0;
+}
+
+small {
+    color: #9db2ce;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🛡️ NEXUS AI</h2>
+    <p>AI Security Analysis Center</p>
+</header>
+
+<div class="container">
+
+<h1>Security Dashboard</h1>
+
+<p class="subtitle">
+Monitor security indicators and review device protection.
+</p>
+
+<div class="grid">
+
+<div class="card">
+    <p>Security Score</p>
+    <h2 id="score">98%</h2>
+</div>
+
+<div class="card">
+    <p>Protected Devices</p>
+    <h2>12</h2>
+</div>
+
+<div class="card">
+    <p>Risk Alerts</p>
+    <h2 id="alerts">0</h2>
+</div>
+
+<div class="card">
+    <p>System Status</p>
+    <h2 class="safe">Secure</h2>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Security Assessment</h3>
+
+<p>Review the demonstration security status.</p>
+
+<button onclick="runAnalysis()">
+Run Security Analysis
+</button>
+
+<p id="result" class="safe">
+System ready for assessment.
+</p>
+
+<small>
+Demonstration only. Results are simulated.
+</small>
+
+</div>
+
+<div class="panel">
+
+<h3>Device Protection</h3>
+
+<div class="log">
+Device NX-001 — <span class="safe">Protected</span>
+</div>
+
+<div class="log">
+Device NX-002 — <span class="safe">Protected</span>
+</div>
+
+<div class="log">
+Device NX-003 — <span class="warning">Review Recommended</span>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Security Activity Logs</h3>
+
+<div id="logs">
+
+<div class="log">
+System initialized successfully.
+</div>
+
+<div class="log">
+Security monitoring dashboard loaded.
+</div>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Protection Recommendations</h3>
+
+<ul>
+<li>Use strong passwords.</li>
+<li>Enable two-factor authentication.</li>
+<li>Keep device software updated.</li>
+<li>Review application permissions.</li>
+<li>Monitor unusual account activity.</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+
+function runAnalysis() {
+
+    const result = document.getElementById("result");
+    const logs = document.getElementById("logs");
+
+    result.textContent =
+    "Analysis completed. Demonstration system is operating normally.";
+
+    result.className = "safe";
+
+    const entry = document.createElement("div");
+
+    entry.className = "log";
+
+    entry.textContent =
+    "Security assessment completed successfully.";
+
+    logs.prepend(entry);
+
+}
+
+</script>
+
+</body>
+  </html>
