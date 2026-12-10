@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS AI | Admin Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #071326;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #102744;
+    padding: 20px;
+    border-bottom: 2px solid #00d9ff;
+}
+
+header h2 {
+    color: #20f45b;
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.subtitle {
+    color: #9db2ce;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card, .panel {
+    background: #102744;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #164b70;
+}
+
+.card h2 {
+    color: #20f45b;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #20ed51;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+a {
+    text-decoration: none;
+}
+
+.status {
+    color: #20f45b;
+}
+
+.log {
+    background: #071326;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 7px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🚀 NEXUS AI</h2>
+<p>Administration Control Center</p>
+</header>
+
+<div class="container">
+
+<h1>Admin Dashboard</h1>
+
+<p class="subtitle">
+Central management and system overview.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<p>Total Devices</p>
+<h2>120</h2>
+</div>
+
+<div class="card">
+<p>Active Devices</p>
+<h2>108</h2>
+</div>
+
+<div class="card">
+<p>Security Alerts</p>
+<h2>03</h2>
+</div>
+
+<div class="card">
+<p>System Status</p>
+<h2 class="status">Online</h2>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>System Modules</h3>
+
+<a href="device-registry.html">
+<button>Device Registry</button>
+</a>
+
+<a href="security-analysis.html">
+<button>AI Security Analysis</button>
+</a>
+
+<a href="index.html">
+<button>Return to Homepage</button>
+</a>
+
+</div>
+
+<div class="panel">
+
+<h3>Administration</h3>
+
+<div class="log">
+User Management — Available for development
+</div>
+
+<div class="log">
+Device Management — Demonstration
+</div>
+
+<div class="log">
+Security Monitoring — Demonstration
+</div>
+
+<div class="log">
+Audit Logs — Coming soon
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>System Information</h3>
+
+<p>Platform: NEXUS AI</p>
+<p>Dashboard Version: 1.0</p>
+<p>Environment: Development</p>
+<p>Database: Not yet connected</p>
+
+</div>
+
+</div>
+
+</body>
+  </html>
