@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS AI | MDM Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #071326;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 20px;
+    background: #102744;
+    border-bottom: 2px solid #00d9ff;
+}
+
+header h2 {
+    color: #20f45b;
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.subtitle {
+    color: #9db2ce;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card, .panel {
+    background: #102744;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #164b70;
+}
+
+.card h2 {
+    color: #20f45b;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    background: #071326;
+    color: white;
+    border: 1px solid #285477;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    background: #20ed51;
+    color: #071326;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.status {
+    color: #20f45b;
+}
+
+.warning {
+    color: #ffc247;
+}
+
+.log {
+    background: #071326;
+    padding: 13px;
+    border-radius: 7px;
+    margin: 10px 0;
+}
+
+small {
+    color: #9db2ce;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚀 NEXUS AI</h2>
+    <p>Mobile Device Management</p>
+</header>
+
+<div class="container">
+
+<h1>MDM Control Center</h1>
+
+<p class="subtitle">
+Authorized mobile device management dashboard.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<p>Enrolled Devices</p>
+<h2 id="total">3</h2>
+</div>
+
+<div class="card">
+<p>Compliant Devices</p>
+<h2 id="compliant">2</h2>
+</div>
+
+<div class="card">
+<p>Pending Review</p>
+<h2 id="pending">1</h2>
+</div>
+
+<div class="card">
+<p>Platform Status</p>
+<h2 class="status">Ready</h2>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Device Enrollment</h3>
+
+<form id="enrollForm">
+
+<input
+id="deviceName"
+placeholder="Device Name"
+required>
+
+<select id="deviceType">
+<option value="Android">Android</option>
+<option value="Tablet">Tablet</option>
+<option value="Other">Other</option>
+</select>
+
+<label>
+<input
+type="checkbox"
+id="consent"
+required
+style="width:auto;">
+I confirm that I am authorized to enroll this device.
+</label>
+
+<button type="submit">
++ Enroll Demonstration Device
+</button>
+
+</form>
+
+<small>
+Demonstration only. No actual device control is performed.
+</small>
+
+</div>
+
+<div class="panel">
+
+<h3>Device Management</h3>
+
+<div id="devices">
+
+<div class="log">
+<strong>NX-MDM-001</strong><br>
+Android Device<br>
+<span class="status">Compliant</span>
+</div>
+
+<div class="log">
+<strong>NX-MDM-002</strong><br>
+Android Tablet<br>
+<span class="status">Compliant</span>
+</div>
+
+<div class="log">
+<strong>NX-MDM-003</strong><br>
+Android Device<br>
+<span class="warning">Pending Review</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Security Policies</h3>
+
+<div class="log">
+✓ Screen lock recommended
+</div>
+
+<div class="log">
+✓ Operating system updates
+</div>
+
+<div class="log">
+✓ Application permission review
+</div>
+
+<div class="log">
+✓ Two-factor authentication
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Enrollment History</h3>
+
+<div id="history">
+<div class="log">
+MDM demonstration initialized.
+</div>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>System Information</h3>
+
+<p>Platform: NEXUS AI</p>
+<p>Module: MDM</p>
+<p>Version: 1.0</p>
+<p>Environment: Development</p>
+<p>Backend: Not connected</p>
+
+</div>
+
+<a href="admin-dashboard.html">
+<button>Back to Admin Dashboard</button>
+</a>
+
+</div>
+
+<script>
+
+let count = 4;
+
+document.getElementById("enrollForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("deviceName").value;
+    const type = document.getElementById("deviceType").value;
+
+    const id = "NX-MDM-" +
+    String(count++).padStart(3, "0");
+
+    const device = document.createElement("div");
+
+    device.className = "log";
+
+    const title = document.createElement("strong");
+    title.textContent = id;
+
+    const details = document.createElement("p");
+    details.textContent = name + " - " + type;
+
+    const status = document.createElement("span");
+    status.className = "warning";
+    status.textContent = "Pending Review";
+
+    device.append(title, details, status);
+
+    document.getElementById("devices").appendChild(device);
+
+    document.getElementById("total").textContent = count - 1;
+
+    document.getElementById("pending").textContent =
+    Number(document.getElementById("pending").textContent) + 1;
+
+    const history = document.createElement("div");
+    history.className = "log";
+    history.textContent = "Demonstration enrollment: " + id;
+
+    document.getElementById("history").prepend(history);
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+  </html>
