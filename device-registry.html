@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI | Device Registry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #071326;
+    color: white;
+}
+
+header {
+    padding: 22px;
+    background: #0c1d38;
+    border-bottom: 2px solid #00e5ff;
+}
+
+header h2 {
+    color: #20f45b;
+    margin: 0;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #9db2ce;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card {
+    background: #102744;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #164b70;
+}
+
+.card h2 {
+    color: #20f45b;
+}
+
+.panel {
+    background: #102744;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border-radius: 7px;
+    border: none;
+}
+
+input, select {
+    background: #071326;
+    color: white;
+    border: 1px solid #285477;
+}
+
+button {
+    background: #20ed51;
+    color: #061326;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #285477;
+}
+
+th {
+    color: #20eaff;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.status {
+    color: #20f45b;
+}
+
+.note {
+    color: #9db2ce;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🚀 NEXUS AI</h2>
+    <p>Device Management System</p>
+</header>
+
+<div class="container">
+
+<h1>Device Registry</h1>
+<p class="subtitle">Manage registered devices from one dashboard.</p>
+
+<div class="cards">
+
+<div class="card">
+    <p>Total Devices</p>
+    <h2 id="total">2</h2>
+</div>
+
+<div class="card">
+    <p>Active Devices</p>
+    <h2 id="active">2</h2>
+</div>
+
+<div class="card">
+    <p>Pending Devices</p>
+    <h2 id="pending">0</h2>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Register New Device</h3>
+
+<form id="deviceForm">
+
+<input id="deviceName"
+placeholder="Device Name" required>
+
+<input id="deviceModel"
+placeholder="Device Model" required>
+
+<select id="deviceStatus">
+<option value="Active">Active</option>
+<option value="Pending">Pending</option>
+</select>
+
+<button type="submit">+ Register Device</button>
+
+</form>
+
+<p class="note">
+Demonstration only. Use fictional device information.
+</p>
+
+</div>
+
+<div class="panel">
+
+<h3>Registered Devices</h3>
+
+<input
+id="search"
+placeholder="Search devices..."
+>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Device ID</th>
+<th>Name</th>
+<th>Model</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="deviceList">
+
+<tr>
+<td>NX-001</td>
+<td>Demo Phone</td>
+<td>Android</td>
+<td class="status">Active</td>
+</tr>
+
+<tr>
+<td>NX-002</td>
+<td>Demo Tablet</td>
+<td>Tablet</td>
+<td class="status">Active</td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+let counter = 3;
+
+const form = document.getElementById("deviceForm");
+const list = document.getElementById("deviceList");
+
+form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("deviceName").value;
+    const model = document.getElementById("deviceModel").value;
+    const status = document.getElementById("deviceStatus").value;
+
+    const row = document.createElement("tr");
+
+    const values = [
+        "NX-" + String(counter++).padStart(3, "0"),
+        name,
+        model,
+        status
+    ];
+
+    values.forEach((value, index) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+
+        if (index === 3) {
+            cell.className = "status";
+        }
+
+        row.appendChild(cell);
+    });
+
+    list.appendChild(row);
+
+    updateStats();
+    form.reset();
+
+});
+
+function updateStats() {
+
+    const rows = [...list.querySelectorAll("tr")];
+
+    document.getElementById("total").textContent = rows.length;
+
+    document.getElementById("active").textContent =
+        rows.filter(row => row.cells[3].textContent === "Active").length;
+
+    document.getElementById("pending").textContent =
+        rows.filter(row => row.cells[3].textContent === "Pending").length;
+}
+
+document.getElementById("search").addEventListener("input", function() {
+
+    const query = this.value.toLowerCase();
+
+    [...list.querySelectorAll("tr")].forEach(row => {
+        row.style.display =
+            row.textContent.toLowerCase().includes(query)
+            ? ""
+            : "none";
+    });
+
+});
+
+</script>
+
+</body>
+  </html>
