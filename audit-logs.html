@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS AI | Audit Logs</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #071326;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #102744;
+    padding: 20px;
+    border-bottom: 2px solid #00d9ff;
+}
+
+header h2 {
+    color: #20f45b;
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.subtitle {
+    color: #9db2ce;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card, .panel {
+    background: #102744;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #164b70;
+}
+
+.card h2 {
+    color: #20f45b;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0;
+    border-radius: 7px;
+    background: #071326;
+    color: white;
+    border: 1px solid #285477;
+}
+
+button {
+    padding: 12px 18px;
+    background: #20ed51;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #285477;
+}
+
+th {
+    color: #20eaff;
+}
+
+.success {
+    color: #20f45b;
+}
+
+.warning {
+    color: #ffc247;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🛡️ NEXUS AI</h2>
+<p>Audit & Activity Management</p>
+</header>
+
+<div class="container">
+
+<h1>Audit Logs</h1>
+
+<p class="subtitle">
+Review administrative and system activities.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<p>Total Activities</p>
+<h2 id="total">4</h2>
+</div>
+
+<div class="card">
+<p>Successful Events</p>
+<h2 id="successful">3</h2>
+</div>
+
+<div class="card">
+<p>Pending Reviews</p>
+<h2 id="pending">1</h2>
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>Search Activity</h3>
+
+<input
+type="text"
+id="search"
+placeholder="Search activity..."
+>
+
+<select id="filter">
+<option value="All">All Activities</option>
+<option value="Success">Successful</option>
+<option value="Review">Needs Review</option>
+</select>
+
+</div>
+
+<div class="panel">
+
+<h3>Activity History</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+<th>Log ID</th>
+<th>Activity</th>
+<th>Category</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody id="logs">
+
+<tr>
+<td>LOG-001</td>
+<td>System Initialized</td>
+<td>System</td>
+<td class="success">Success</td>
+<td>Demo</td>
+</tr>
+
+<tr>
+<td>LOG-002</td>
+<td>Device Registered</td>
+<td>Device</td>
+<td class="success">Success</td>
+<td>Demo</td>
+</tr>
+
+<tr>
+<td>LOG-003</td>
+<td>Security Assessment</td>
+<td>Security</td>
+<td class="success">Success</td>
+<td>Demo</td>
+</tr>
+
+<tr>
+<td>LOG-004</td>
+<td>Device Review</td>
+<td>Device</td>
+<td class="warning">Review</td>
+<td>Demo</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="panel">
+
+<h3>System Information</h3>
+
+<p>Platform: NEXUS AI</p>
+<p>Module: Audit Logs</p>
+<p>Version: 1.0</p>
+<p>Environment: Development</p>
+
+</div>
+
+<a href="admin-dashboard.html">
+<button>Back to Admin Dashboard</button>
+</a>
+
+</div>
+
+<script>
+
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+const logs = document.getElementById("logs");
+
+function updateLogs() {
+
+    const query = search.value.toLowerCase();
+    const selected = filter.value;
+
+    [...logs.querySelectorAll("tr")].forEach(row => {
+
+        const text = row.textContent.toLowerCase();
+        const status = row.cells[3].textContent.trim();
+
+        const matchesSearch = text.includes(query);
+
+        const matchesFilter =
+            selected === "All" || status === selected;
+
+        row.style.display =
+            matchesSearch && matchesFilter ? "" : "none";
+
+    });
+}
+
+search.addEventListener("input", updateLogs);
+filter.addEventListener("change", updateLogs);
+
+</script>
+
+</body>
+                       </html>
