@@ -6,14 +6,17 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 app.use(helmet());
+
 app.use(cors({
   origin: "https://biosmartxglo-prog.github.io"
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
+// Homepage
 app.get("/", (req, res) => {
   res.json({
     project: "NEXUS-AI",
@@ -22,6 +25,7 @@ app.get("/", (req, res) => {
   });
 });
 
+// Health Check
 app.get("/api/health", (req, res) => {
   res.json({
     status: "healthy",
@@ -29,9 +33,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
-// NEXUS-AI Security Analysis API
-
+// Security Analysis API
 app.post("/api/security/analyze", (req, res) => {
   const { deviceName, securityReport } = req.body;
 
@@ -48,13 +50,12 @@ app.post("/api/security/analyze", (req, res) => {
     device: deviceName,
     analysis: {
       status: "Received",
-      message: "Security report received for demonstration.",
-      recommendation: "Review the report with an authorized security professional."
+      message: "Security report received for demonstration."
     }
   });
 });
-// NEXUS-AI Demo Device Registry
 
+// Demo Device Registry
 let devices = [];
 
 app.get("/api/devices", (req, res) => {
@@ -68,7 +69,7 @@ app.get("/api/devices", (req, res) => {
 app.post("/api/devices", (req, res) => {
   const { name } = req.body;
 
-  if (!name || typeof name !== "string") {
+  if (!name || typeof name !== "string" || !name.trim()) {
     return res.status(400).json({
       success: false,
       message: "Device name is required"
@@ -86,14 +87,13 @@ app.post("/api/devices", (req, res) => {
 
   res.status(201).json({
     success: true,
-    message: "Device registered successfully",
+    message: "Demo device registered successfully",
     device
   });
 });
-app.listen(PORT, () => {// NEXUS-AI Admin API
 
+// Admin API
 app.get("/api/admin/overview", (req, res) => {
-
   const adminKey = process.env.ADMIN_API_KEY;
   const providedKey = req.headers["x-admin-key"];
 
@@ -121,7 +121,9 @@ app.get("/api/admin/overview", (req, res) => {
       apiVersion: "1.0.0"
     }
   });
-
 });
+
+// Start Server
+app.listen(PORT, () => {
   console.log(`NEXUS-AI server running on port ${PORT}`);
 });
