@@ -1,6 +1,6 @@
 {
   "name": "nexus-ai-backend",
-  "version": "1.0.0",
+  "": "1.0.0",
   "description": "NEXUS-AI backend server",
   "main": "server.js",
   "type": "module",
@@ -12,5 +12,6 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "helmet": "^8.1.0"
+    "@supabase/supabase-js": "^2.57.0"
   }
 }
