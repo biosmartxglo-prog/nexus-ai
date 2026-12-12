@@ -3,94 +3,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS-AI | Device Intelligence</title>
- <link rel="icon" type="image/png" href="1000610918.png">
+
+<title>NEXUS-AI | Intelligent Technology Solutions</title>
+
+<meta name="description" content="NEXUS-AI delivers intelligent technology, AI automation and digital security solutions.">
+
 <style>
-  .site-logo{
-  width:90px;
-  height:90px;
-  object-fit:contain;
-  display:block;
-  margin:0 auto 15px;
-  }
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1220;color:#edf4ff}
-header{background:#111c30;padding:22px 16px;border-bottom:1px solid #263651}
-header h1{margin:0;color:#55d6ff;font-size:27px}
-header p{color:#a9bad2;margin-bottom:0}
-main{max-width:900px;margin:auto;padding:18px}
-.banner{background:linear-gradient(130deg,#153b63,#182449);padding:22px;border-radius:16px}
-.banner h2{margin-top:0}
-.badge{display:inline-block;background:#164e63;padding:7px 10px;border-radius:20px;color:#a5f3fc;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}
-.card{background:#131f33;border:1px solid #2b3b56;border-radius:13px;padding:17px}
-.card .icon{font-size:25px}
-.card h3{font-size:16px}
-.card p{font-size:13px;color:#a9bad2;line-height:1.5}
-button{background:#087ea4;color:white;border:0;border-radius:8px;padding:11px;cursor:pointer}
-input{width:100%;padding:12px;margin:8px 0;background:#0b1220;color:white;border:1px solid #3b4d69;border-radius:8px}
-.panel{background:#131f33;border-radius:13px;padding:18px;margin-top:18px}
-.notice{color:#b6c6dc;font-size:13px;line-height:1.6}
-footer{text-align:center;color:#8395ae;padding:25px;font-size:12px}
-</style>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-<img src="1000610918.png" alt="NEXUS-AI Logo" class="site-logo">
-<h1>◈ NEXUS-AI</h1>
-<p>Intelligent Device Security & Management</p>
-</header>
-<main>
-<section class="banner">
-<span class="badge">DEVICE INTELLIGENCE PLATFORM</span>
-<h2>Welcome to NEXUS-AI</h2>
-<p>One platform for device registration, security analysis and authorized device management.</p>
-</section>
-
-<section class="grid">
-<div class="card"><div class="icon">📱</div><h3>Device Registry</h3><p>Register and organize authorized devices.</p></div>
-<div class="card"><div class="icon">🔎</div><h3>IMEI Verification</h3><p>Prepare device identifier checks through authorized services.</p></div>
-<div class="card"><div class="icon">🛡️</div><h3>AI Security</h3><p>Review security alerts and potential risks.</p></div>
-<div class="card"><div class="icon">📍</div><h3>Authorized Location</h3><p>Designed for permission-based location services.</p></div>
-<div class="card"><div class="icon">🔗</div><h3>ScaFusion</h3><p>Integration planned; compatible service to be confirmed.</p></div>
-<div class="card"><div class="icon">⚙️</div><h3>MDM Management</h3><p>Plan device enrollment and security policies.</p></div>
-<div class="card"><div class="icon">📊</div><h3>Admin Dashboard</h3><p>Central place for authorized administration.</p></div>
-<div class="card"><div class="icon">📋</div><h3>Audit Logs</h3><p>Plan records of administrative actions.</p></div>
-<div class="card"><div class="icon">🤖</div><h3>Android App</h3><p>Companion application planned for a later phase.</p></div>
-</section>
-
-<section class="panel">
-<h2>Device Registry — Demo</h2>
-<p class="notice">This is a local demonstration. It does not verify IMEIs or connect to real devices.</p>
-<input id="device" placeholder="Device name (e.g. Test Phone)">
-<input id="imei" placeholder="Demo device identifier (optional)">
-<button onclick="addDevice()">Add demo device</button>
-<div id="results" class="notice"></div>
-</section>
-
-<section class="panel">
-<h3>Integration Status</h3>
-<p class="notice">Website interface: Active<br>
-IMEI verification API: Not connected<br>
-MDM: Not connected<br>
-ScaFusion: Pending identification<br>
-Live location: Not connected<br>
-Database and administrator authentication: Not configured</p>
-</section>
-</main>
-<footer>NEXUS-AI · Project NEXUS-AI-001 · Prototype v1.0</footer>
-<script>
-function addDevice(){
-const name=document.getElementById('device').value.trim();
-const id=document.getElementById('imei').value.trim();
-if(!name){alert('Enter a demo device name first.');return;}
-const row=document.createElement('p');
-row.textContent='Demo device: '+name+(id?' | Identifier: '+id:'')+' | Status: Local demo';
-document.getElementById('results').appendChild(row);
-document.getElementById('device').value='';
-document.getElementById('imei').value='';
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
-</script>
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #071426;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #0b1d35;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #193653;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #39bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #39bdf8;
+}
+
+.buttons a {
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-left: 6px;
+}
+
+.login {
+    color: white;
+    border: 1px solid #39bdf8;
+}
+
+.signup {
+    background: #168bd2;
+    color: white;
+}
+
+.hero {
+    padding: 110px 8%;
+    text-align: center;
+    background: linear-gradient(135deg, #071426, #103b62);
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #39bdf8;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #c1d3e5;
+    font-size: 17px;
+}
+
+.hero a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 25px;
+    background: #168bd2;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: #39bdf8;
+}
+
+.about {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    color: #c1d3e5;
+}
+
+.services {
+    background: #0b1d35;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #102945;
+    padding: 28px;
+    border-radius: 10px;
+    border: 1px solid #1d4566;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #39bdf8;
+}
+
+.card h3 {
+    color: #39bdf8;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c1d3e5;
+    font-size: 14px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.contact-card {
+    background: #102945;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #1d4566;
+}
+
+.contact-card h3 {
+    color: #39bdf8;
+    margin-bottom: 10px;
+}
+
+.contact-card p {
+    color: #d0dceb;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a {
+    color: #39bdf8;
+    text-decoration: none;
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: 40px auto 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #244866;
+    background: #102945;
+    color: white;
+    border-radius: 6px;
+}
+
+.contact-form button {
+    padding: 13px 25px;
+    background: #168bd2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+footer {
+    background: #050e1b;
+    padding: 30px 8%;
+    text-align: center;
+    color: #9aafc4;
+    font-size: 13px;
+}
+
+footer span {
+    color: #39bdf8;
+}
+
+@media(max-width: 700px) {
+    header {
+        gap: 15px;
+        justify-content: center;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 6px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEXUS-AI</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="buttons">
+        <a href="#account-access" class="login">Login</a>
+        <a href="#account-access" class="signup">Sign Up</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <h1>Welcome to <span>NEXUS-AI</span></h1>
+
+    <p>
+        Empowering businesses through intelligent technology,
+        artificial intelligence, digital innovation and
+        advanced security solutions.
+    </p>
+
+    <a href="#services">Explore Our Solutions</a>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About <span>Us</span></h2>
+
+    <div class="about">
+        <p>
+            NEXUS-AI is a technology-focused platform dedicated
+            to exploring intelligent digital solutions,
+            AI-powered automation, software development
+            and modern security technologies.
+        </p>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <h2 class="section-title">Our <span>Services</span></h2>
+
+    <div class="service-grid">
+
+        <div class="card">
+            <h3>AI Solutions</h3>
+            <p>
+                Intelligent applications and AI-powered
+                digital solutions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Cybersecurity</h3>
+            <p>
+                Digital security awareness and modern
+                security technologies.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Software Development</h3>
+            <p>
+                Modern web applications and software
+                engineering solutions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>AI Automation</h3>
+            <p>
+                Smart workflows and automated
+                business processes.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Digital Identity</h3>
+            <p>
+                Technology solutions for digital identity
+                and verification systems.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Technology Support</h3>
+            <p>
+                Technical assistance and digital
+                technology guidance.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="account-access">
+    <h2 class="section-title">Account <span>Access</span></h2>
+    <div class="about">
+        <p>
+            NEXUS-AI account registration and secure login
+            will be available through our dedicated
+            authentication system.
+        </p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact <span>Us</span></h2>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+            <h3>Company</h3>
+            <p>NEXUS-AI</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Email Support</h3>
+            <p>
+                <a href="mailto:support@nexusai.com">
+                    support@nexusai.com
+                </a>
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Phone</h3>
+            <p>+1 (XXX) XXX-XXXX</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Technical Support</h3>
+            <p>Customer and Technical Assistance</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Location</h3>
+            <p>United States</p>
+        </div>
+
+    </div>
+
+    <form class="contact-form"
+    action="mailto:support@nexusai.com"
+    method="post"
+    enctype="text/plain">
+
+        <h3 style="margin-bottom:20px;">Send Us an Enquiry</h3>
+
+        <input type="text" name="Name"
+        placeholder="Your Full Name" required>
+
+        <input type="email" name="Email"
+        placeholder="Your Email Address" required>
+
+        <input type="text" name="Subject"
+        placeholder="Subject" required>
+
+        <textarea name="Message"
+        rows="5"
+        placeholder="Write your message..."
+        required></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+</section>
+
+</main>
+
+<footer>
+    <p>
+        © 2026 <span>NEXUS-AI</span>.
+        All Rights Reserved.
+    </p>
+    <p>Intelligent Technology. Digital Innovation.</p>
+</footer>
+
 </body>
-  </html>
+     </html>
