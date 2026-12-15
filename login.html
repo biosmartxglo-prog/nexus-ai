@@ -3,111 +3,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS-AI | Login</title>
+
+<title>NEXUS-AI | Secure Login</title>
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg,#071426,#103b62);
+    justify-content: center;
+    padding: 22px;
     color: white;
-    padding: 20px;
+    background: linear-gradient(
+        135deg,
+        #061426,
+        #10365c,
+        #071a30,
+        #0b2948
+    );
+    background-size: 300% 300%;
+    animation: backgroundFlow 16s ease infinite;
 }
 
-.login-box {
+@keyframes backgroundFlow {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
     width: 100%;
-    max-width: 420px;
-    background: #102945;
-    padding: 35px;
+    max-width: 440px;
+    padding: 38px;
+    background: rgba(12,35,61,.95);
+    border: 1px solid rgba(91,164,220,.3);
     border-radius: 14px;
-    border: 1px solid #245276;
-    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    box-shadow: 0 20px 55px rgba(0,0,0,.35);
+    animation: slideUp .8s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .logo {
     text-align: center;
-    color: #39bdf8;
     font-size: 30px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #42b9f5;
     margin-bottom: 10px;
 }
 
 .subtitle {
     text-align: center;
-    color: #b7cce0;
-    margin-bottom: 30px;
+    color: #a9bfd3;
+    font-size: 13px;
+    margin-bottom: 32px;
 }
 
 h2 {
     text-align: center;
-    margin-bottom: 25px;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.description {
+    text-align: center;
+    color: #a9bfd3;
+    font-size: 13px;
+    margin-bottom: 28px;
+    line-height: 1.6;
 }
 
 label {
     display: block;
-    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+    color: #e3edf7;
 }
 
 input {
     width: 100%;
     padding: 14px;
     margin-bottom: 20px;
-    border: 1px solid #315574;
-    background: #071a2e;
-    color: white;
+    background: #081a2d;
+    border: 1px solid #315474;
     border-radius: 6px;
+    color: white;
     outline: none;
+    font-size: 14px;
 }
 
-button {
+input:focus {
+    border-color: #38b8f5;
+    box-shadow: 0 0 0 3px rgba(56,184,245,.12);
+}
+
+input::placeholder {
+    color: #71899f;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 65px;
+}
+
+.toggle {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    background: none;
+    border: none;
+    color: #48c4ff;
+    cursor: pointer;
+    font-size: 12px;
+    width: auto;
+    padding: 5px;
+}
+
+.forgot {
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+a {
+    color: #48c4ff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button.submit {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
+    background: #168bd2;
     border: none;
     border-radius: 6px;
-    background: #168bd2;
     color: white;
-    font-size: 16px;
-    font-weight: bold;
+    font-size: 15px;
+    font-weight: 700;
     cursor: pointer;
 }
 
-button:hover {
-    background: #39bdf8;
+button.submit:hover {
+    background: #0876bb;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+#message {
+    text-align: center;
+    margin-top: 17px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #8bd9ff;
 }
 
 .links {
     text-align: center;
-    margin-top: 22px;
-    line-height: 2;
-}
-
-a {
-    color: #39bdf8;
-    text-decoration: none;
-}
-
-.back {
-    display: block;
-    text-align: center;
     margin-top: 25px;
-    color: #b7cce0;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 2.2;
+    color: #a9bfd3;
+}
+
+.divider {
+    height: 1px;
+    background: #29445f;
+    margin: 25px 0 18px;
+}
+
+.footer {
+    text-align: center;
+    color: #71899f;
+    font-size: 11px;
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 27px 22px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="login-box">
+<main class="container">
 
     <div class="logo">NEXUS-AI</div>
 
@@ -117,51 +232,131 @@ a {
 
     <h2>Welcome Back</h2>
 
+    <p class="description">
+        Sign in to securely access your NEXUS-AI account.
+    </p>
+
     <form id="loginForm">
 
-        <label>Email Address</label>
+        <label for="email">Email Address</label>
 
         <input
             type="email"
             id="email"
-            placeholder="Enter your email"
+            placeholder="name@example.com"
+            autocomplete="email"
             required
         >
 
-        <label>Password</label>
+        <label for="password">Password</label>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            required
+        <div class="password-wrap">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button
+                type="button"
+                class="toggle"
+                id="togglePassword"
+            >Show</button>
+
+        </div>
+
+        <div class="forgot">
+            <a href="forgot-password.html">
+                Forgot password?
+            </a>
+        </div>
+
+        <button
+            type="submit"
+            class="submit"
+            id="loginBtn"
         >
+            Sign In
+        </button>
 
-        <button type="submit">Sign In</button>
+        <p id="message" role="status" aria-live="polite"></p>
 
     </form>
 
     <div class="links">
-        <a href="forgot-password.html">Forgot Password?</a>
-        <br>
         Don't have an account?
         <a href="signup.html">Create Account</a>
+
+        <br>
+
+        <a href="index.html">Return to Homepage</a>
     </div>
 
-    <a href="index.html" class="back">
-        ← Back to Homepage
-    </a>
+    <div class="divider"></div>
 
-</div>
+    <div class="footer">
+        © 2026 NEXUS-AI. All rights reserved.
+    </div>
 
-<script>
-document.getElementById("loginForm")
-.addEventListener("submit", function(event) {
+</main>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginBtn");
+const password = document.getElementById("password");
+
+document.getElementById("togglePassword")
+.addEventListener("click", function() {
+
+    const visible = password.type === "text";
+
+    password.type = visible ? "password" : "text";
+    this.textContent = visible ? "Show" : "Hide";
+
+});
+
+form.addEventListener("submit", async (event) => {
+
     event.preventDefault();
 
-    alert("Authentication will be connected to Supabase in the next development stage.");
+    button.disabled = true;
+    message.textContent = "Verifying your account...";
+
+    try {
+
+        const { data, error } =
+            await supabase.auth.signInWithPassword({
+
+                email: document.getElementById("email").value.trim(),
+                password: password.value
+
+            });
+
+        if (error) throw error;
+
+        message.textContent = "Login successful. Opening dashboard...";
+
+        window.location.href = "dashboard.html";
+
+    } catch (error) {
+
+        message.textContent =
+            error.message || "Unable to sign in. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
 });
 </script>
 
 </body>
-  </html>
+    </html>
